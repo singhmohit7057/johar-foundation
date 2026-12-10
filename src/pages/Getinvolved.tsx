@@ -151,7 +151,7 @@ export const GetInvolved: React.FC = () => {
                   position: 'relative',
                   animation: `gi-floatY ${3 + i * 0.8}s ease-in-out infinite ${i * 0.5}s`,
                 }}>
-                  <img src={src} alt="volunteer" style={{ width: '100%', height: 140, objectFit: 'cover', display: 'block', borderRadius: 2 }} />
+                  <img src={src} alt="volunteer" loading="lazy" style={{ width: '100%', height: 140, objectFit: 'cover', display: 'block', borderRadius: 2 }} />
                 </div>
               ))}
             </div>

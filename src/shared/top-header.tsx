@@ -136,7 +136,7 @@ export const TopHeader: React.FC = () => {
   return (
     <>
       {/* Hidden container node required by Google initialization script */}
-      <div id="google_translate_element" style={{ display: 'none', visibility: 'hidden' }} />
+      <div id="google_translate_element" aria-hidden="true" style={{ display: 'none', visibility: 'hidden' }} />
 
       <div className="top-header-wrapper" translate="no">
       <div style={containerStyle} className="top-header notranslate">

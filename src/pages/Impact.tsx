@@ -50,7 +50,7 @@ const successStories = [
     location: "Sundargarh, Odisha",
     quote: "Johar Foundation's sports clinic provided me with professional kits and standard nutrition when I had no shoes to run in.",
     narrative: "Amit Oraon, an 11th-grade tribal youth, was identified during a rural sports talent hunt camp. After receiving 12 months of structured track mentoring and endurance mapping, he recently secured a silver medal at the State Athletics Championship.",
-    image: "popup.png"
+    image: "popup.webp"
   },
   {
     id: 'story-3',
@@ -59,7 +59,7 @@ const successStories = [
     location: "Purulia, West Bengal",
     quote: "I thought computers were only for urban graduates. Learning to use digital marketplaces changed how our family sells forest produce.",
     narrative: "Deepak Mahato completed our 3-month regional digital literacy program. He now independently operates an e-service kiosk in his panchayat, helping local collection centers process fair-price bank settlements digitally.",
-    image: "popup.png"
+    image: "popup.webp"
   }
 ];
 

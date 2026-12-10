@@ -253,7 +253,7 @@ export const HeroBackgroundSliderAsymmetric: React.FC = () => {
                 background: theme.colors.primary,
                 boxShadow: '0 1px 4px rgba(166,38,57,0.35)', zIndex: 2, display: 'block',
               }} />
-              <img src={card.src} alt={card.caption} loading="eager" decoding="async"
+              <img src={card.src} alt={card.caption} loading={i < 4 ? "eager" : "lazy"} decoding="async"
                 style={{ width: '100%', aspectRatio: '1/1', objectFit: 'cover', display: 'block', borderRadius: '2px' }} />
             </div>
           ))}

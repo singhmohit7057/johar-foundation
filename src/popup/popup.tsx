@@ -97,7 +97,7 @@ export const Popup: React.FC<PopupProps> = ({ delay = 3000 }) => {
           boxShadow: 'none',
         }}>
           <img
-            src="/popup-illustration.png"
+            src="/popup-illustration.webp"
             alt="Together we build a brighter future"
             style={{
               position: 'absolute', inset: 0,
@@ -106,7 +106,7 @@ export const Popup: React.FC<PopupProps> = ({ delay = 3000 }) => {
               transform: 'scale(1.02)',
               display: 'block', mixBlendMode: 'multiply',
             }}
-            loading="eager"
+            loading="lazy"
           />
           {/* Soft fade on left edge of content */}
           <div style={{
@@ -207,7 +207,7 @@ export const Popup: React.FC<PopupProps> = ({ delay = 3000 }) => {
           flexShrink: 0,
         }}>
           <img
-            src="/popup-icons-strip.png"
+            src="/popup-icons-strip.webp"
             alt="Healthcare, Skill Development, Employment, Education, Community Empowerment"
             style={{ width: '100%', height: 'auto', objectFit: 'contain', mixBlendMode: 'multiply', opacity: 0.85 }}
           />
