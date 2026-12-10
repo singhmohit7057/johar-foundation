@@ -3,6 +3,7 @@ import { theme } from '../theme/styles';
 import { submitToWeb3Forms } from '../forms/formservice';
 import { FaSpinner, FaCheckCircle } from 'react-icons/fa';
 import { FaUser, FaEnvelope, FaPhone, FaTag, FaPenToSquare } from 'react-icons/fa6';
+import { CountryCodeSelect } from './country-code-select';
 
 const ERR = '#A62639';
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -32,11 +33,6 @@ export const ContactForm: React.FC = () => {
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     if (name === 'name' && /[^a-zA-Z ]/.test(value)) return;
-    if (name === 'countryCode') {
-      const cleaned = value.startsWith('+') ? '+' + value.slice(1).replace(/\D/g, '').slice(0, 4) : '+' + value.replace(/\D/g, '').slice(0, 4);
-      setFormData(prev => ({ ...prev, countryCode: cleaned }));
-      return;
-    }
     if (name === 'phone') {
       const digits = value.replace(/\D/g, '').slice(0, 10);
       setFormData(prev => ({ ...prev, phone: digits }));
@@ -72,9 +68,10 @@ export const ContactForm: React.FC = () => {
   );
 
   const base: React.CSSProperties = { width: '100%', padding: '14px 16px', borderRadius: '8px', fontSize: '0.92rem', fontFamily: "'DM Sans', sans-serif", boxSizing: 'border-box', outline: 'none', backgroundColor: '#f5f5f5', fontWeight: 500, color: '#333', transition: 'border-color 0.2s' };
-const iconWrap = (name: string): React.CSSProperties => ({ position: 'relative', display: 'flex', alignItems: 'center', backgroundColor: '#f5f5f5', borderRadius: '8px', border: `1.5px solid ${errors[name] ? ERR : '#e9ecef'}` });
+  const iconWrap = (name: string): React.CSSProperties => ({ position: 'relative', display: 'flex', alignItems: 'center', backgroundColor: '#f5f5f5', borderRadius: '8px', border: `1.5px solid ${errors[name] ? ERR : '#e9ecef'}` });
   const iconSt: React.CSSProperties = { position: 'absolute', left: 16, color: '#adb5bd', fontSize: '0.88rem', pointerEvents: 'none', flexShrink: 0 };
   const iconInp: React.CSSProperties = { ...base, border: 'none', backgroundColor: 'transparent', paddingLeft: '40px' };
+  const fieldLabel: React.CSSProperties = { display: 'block', fontSize: '0.72rem', fontWeight: 700, color: '#3C3530', marginBottom: 5, textTransform: 'uppercase', letterSpacing: '0.4px' };
   const errText = (name: string) => errors[name] ? <p style={{ color: ERR, fontSize: '0.72rem', margin: '3px 0 8px', paddingLeft: 2 }}>{errors[name]}</p> : <div style={{ marginBottom: 16 }} />;
   const row2: React.CSSProperties = { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 };
 
@@ -82,16 +79,18 @@ const iconWrap = (name: string): React.CSSProperties => ({ position: 'relative',
     <form onSubmit={handleSubmit} noValidate>
       <div style={row2}>
         <div>
+          <label htmlFor="contact-name" style={fieldLabel}>Full Name *</label>
           <div style={iconWrap('name')}>
             <FaUser style={iconSt} />
-            <input type="text" name="name" placeholder="Full Name *" disabled={status === 'submitting'} value={formData.name} onChange={handleChange} onBlur={() => handleBlur('name')} style={iconInp} />
+            <input id="contact-name" type="text" name="name" placeholder="Full Name" autoComplete="name" disabled={status === 'submitting'} value={formData.name} onChange={handleChange} onBlur={() => handleBlur('name')} style={iconInp} />
           </div>
           {errText('name')}
         </div>
         <div>
+          <label htmlFor="contact-email" style={fieldLabel}>Email Address *</label>
           <div style={iconWrap('email')}>
             <FaEnvelope style={iconSt} />
-            <input type="email" name="email" placeholder="Email Address *" disabled={status === 'submitting'} value={formData.email} onChange={handleChange} onBlur={() => handleBlur('email')} style={iconInp} />
+            <input id="contact-email" type="email" name="email" placeholder="Email Address" autoComplete="email" disabled={status === 'submitting'} value={formData.email} onChange={handleChange} onBlur={() => handleBlur('email')} style={iconInp} />
           </div>
           {errText('email')}
         </div>
@@ -99,28 +98,36 @@ const iconWrap = (name: string): React.CSSProperties => ({ position: 'relative',
 
       <div style={row2}>
         <div>
-          <div style={{ display: 'flex', alignItems: 'center', border: `1.5px solid ${errors.phone ? ERR : '#e9ecef'}`, borderRadius: '8px', overflow: 'hidden', backgroundColor: '#f5f5f5' }}>
-            <input type="text" name="countryCode" value={formData.countryCode} onChange={handleChange} disabled={status === 'submitting'} style={{ width: 52, padding: '14px 6px', fontSize: '0.92rem', color: '#555', backgroundColor: '#eee', borderRight: '1.5px solid #e9ecef', border: 'none', outline: 'none', textAlign: 'center', fontFamily: 'inherit' }} />
+          <label htmlFor="contact-phone" style={fieldLabel}>Mobile Number *</label>
+          <div style={{ display: 'flex', alignItems: 'stretch', border: `1.5px solid ${errors.phone ? ERR : '#e9ecef'}`, borderRadius: '8px', overflow: 'hidden', backgroundColor: '#f5f5f5' }}>
+            <CountryCodeSelect
+              value={formData.countryCode}
+              onChange={(dial) => setFormData(prev => ({ ...prev, countryCode: dial }))}
+              disabled={status === 'submitting'}
+              hasError={!!errors.phone}
+            />
             <div style={{ position: 'relative', flex: 1, display: 'flex', alignItems: 'center' }}>
               <FaPhone style={{ ...iconSt, left: 12 }} />
-              <input type="tel" name="phone" placeholder="Mobile Number *" disabled={status === 'submitting'} value={formData.phone} onChange={handleChange} onBlur={() => handleBlur('phone')} style={{ ...iconInp, border: 'none', borderRadius: 0, flex: 1 }} maxLength={10} />
+              <input id="contact-phone" type="tel" name="phone" placeholder="Mobile Number" autoComplete="tel" inputMode="numeric" disabled={status === 'submitting'} value={formData.phone} onChange={handleChange} onBlur={() => handleBlur('phone')} style={{ ...iconInp, border: 'none', borderRadius: 0, flex: 1 }} maxLength={10} />
             </div>
           </div>
           {errText('phone')}
         </div>
         <div>
+          <label htmlFor="contact-subject" style={fieldLabel}>Subject</label>
           <div style={iconWrap('subject')}>
             <FaTag style={iconSt} />
-            <input type="text" name="subject" placeholder="Subject" disabled={status === 'submitting'} value={formData.subject} onChange={handleChange} style={iconInp} />
+            <input id="contact-subject" type="text" name="subject" placeholder="Subject (optional)" disabled={status === 'submitting'} value={formData.subject} onChange={handleChange} style={iconInp} />
           </div>
           <div style={{ marginBottom: 16 }} />
         </div>
       </div>
 
       <div>
+        <label htmlFor="contact-message" style={fieldLabel}>Message *</label>
         <div style={{ ...iconWrap('message'), alignItems: 'flex-start' }}>
           <FaPenToSquare style={{ ...iconSt, top: 16, position: 'absolute' }} />
-          <textarea name="message" placeholder="Write Message *" rows={5} disabled={status === 'submitting'} value={formData.message} onChange={handleChange} onBlur={() => handleBlur('message')} style={{ ...iconInp, resize: 'vertical', minHeight: 120, paddingTop: 14 }} />
+          <textarea id="contact-message" name="message" placeholder="Write your message here…" rows={5} disabled={status === 'submitting'} value={formData.message} onChange={handleChange} onBlur={() => handleBlur('message')} style={{ ...iconInp, resize: 'vertical', minHeight: 120, paddingTop: 14 }} />
         </div>
         {errText('message')}
       </div>

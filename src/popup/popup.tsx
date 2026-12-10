@@ -38,9 +38,17 @@ export const Popup: React.FC<PopupProps> = ({ delay = 3000 }) => {
 
   if (!isVisible) return null;
 
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === 'Escape') handleClose();
+  };
+
   return (
     <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="popup-heading"
       onClick={handleOverlayClick}
+      onKeyDown={handleKeyDown}
       style={{
         position: 'fixed', inset: 0, zIndex: 2000,
         backgroundColor: 'rgba(0,0,0,0.72)',
@@ -67,11 +75,12 @@ export const Popup: React.FC<PopupProps> = ({ delay = 3000 }) => {
         {/* ── Close button ── */}
         <button
           onClick={handleClose}
+          aria-label="Close popup"
           style={{
-            position: 'absolute', top: 10, right: 10, zIndex: 20,
-            width: 28, height: 28, borderRadius: '50%',
+            position: 'absolute', top: 8, right: 8, zIndex: 20,
+            width: 44, height: 44, borderRadius: '50%',
             background: 'rgba(60,53,48,0.18)', border: 'none',
-            cursor: 'pointer', fontSize: 15, lineHeight: 1,
+            cursor: 'pointer', fontSize: 18, lineHeight: 1,
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             color: '#333', fontWeight: 600,
           }}
@@ -137,15 +146,15 @@ export const Popup: React.FC<PopupProps> = ({ delay = 3000 }) => {
             </div>
           </div>
 
-          {/* Headline */}
-          <h3 style={{
+          {/* Headline — not a heading tag to keep page H1 order intact */}
+          <p id="popup-heading" style={{
             fontFamily: "'DM Sans', sans-serif",
             fontSize: 'clamp(1.25rem, 2.5vw, 1.6rem)',
             fontWeight: 800, color: '#1a1a1a',
             margin: '0 0 10px', lineHeight: 1.28,
           }}>
             Together, we build<br />a brighter future.
-          </h3>
+          </p>
 
           {/* Body */}
           <p style={{
@@ -170,7 +179,7 @@ export const Popup: React.FC<PopupProps> = ({ delay = 3000 }) => {
               onMouseOver={e => (e.currentTarget.style.transform = 'scale(1.02)')}
               onMouseOut={e => (e.currentTarget.style.transform = 'scale(1)')}
             >
-              Be the Change
+              Donate Now
             </button>
           </Link>
 

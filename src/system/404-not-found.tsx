@@ -14,7 +14,7 @@ const NotFound: React.FC = () => {
       textAlign: 'center',
       padding: '0 5%'
     }}>
-      <SEO title="404 - Not Found" />
+      <SEO title="404 - Not Found" noIndex={true} />
       
       <h1 style={{ 
         fontSize: '6rem', 

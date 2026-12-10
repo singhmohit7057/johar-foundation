@@ -112,8 +112,8 @@ export const Navbar: React.FC = () => {
     <>
     <nav style={navContainerStyle}>
       {/* Brand Logo */}
-      <Link to="/" onClick={() => setIsMenuOpen(false)} style={{ display: 'flex', alignItems: 'center' }}>
-        <img src="/logo.webp" alt="Logo" style={{ height: isMobile ? '36px' : '44px', width: 'auto' }} />
+      <Link to="/" onClick={() => setIsMenuOpen(false)} aria-label="Johar Foundation home" style={{ display: 'flex', alignItems: 'center' }}>
+        <img src="/logo.webp" alt="Johar Welfare Foundation" style={{ height: isMobile ? '36px' : '44px', width: 'auto' }} />
       </Link>
 
       {/* Desktop Menu & Mobile Action Group */}
@@ -199,15 +199,15 @@ export const Navbar: React.FC = () => {
 
           {/* Social icons */}
           <div style={{ display: 'flex', justifyContent: 'center', gap: '16px' }}>
-            <a href="https://facebook.com/joharwelfarefoundation" target="_blank" rel="noopener noreferrer"
+            <a href="https://facebook.com/joharwelfarefoundation" target="_blank" rel="noopener noreferrer" aria-label="Visit our Facebook page"
               style={{ width: '38px', height: '38px', borderRadius: '50%', backgroundColor: theme.colors.primary, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <FaFacebookF size={15} color="#fff" />
             </a>
-            <a href="https://instagram.com/joharfoundation_" target="_blank" rel="noopener noreferrer"
+            <a href="https://instagram.com/joharfoundation_" target="_blank" rel="noopener noreferrer" aria-label="Visit our Instagram profile"
               style={{ width: '38px', height: '38px', borderRadius: '50%', backgroundColor: theme.colors.primary, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <FaInstagram size={15} color="#fff" />
             </a>
-            <a href="https://wa.me/919117115050?text=Hi!%20I%27m%20interested%20in%20supporting%20Johar%20Foundation." target="_blank" rel="noopener noreferrer"
+            <a href="https://wa.me/919117115050?text=Hi!%20I%27m%20interested%20in%20supporting%20Johar%20Foundation." target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp"
               style={{ width: '38px', height: '38px', borderRadius: '50%', backgroundColor: theme.colors.primary, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <FaWhatsapp size={15} color="#fff" />
             </a>

@@ -75,9 +75,9 @@ const HeroCopyContent = ({ size }: { size: 'mobile' | 'tablet' | 'desktop' }) =>
     {/* Main tagline */}
     <h1 style={{
       fontSize:
-        size === 'mobile'  ? 'clamp(1.2rem, 4.5vw, 1.5rem)' :
-        size === 'tablet'  ? 'clamp(1.4rem, 2.8vw, 1.9rem)' :
-                             'clamp(1.8rem, 2.4vw, 2.4rem)',
+        size === 'mobile'  ? 'clamp(1.4rem, 5vw, 1.9rem)' :
+        size === 'tablet'  ? 'clamp(1.7rem, 3.2vw, 2.3rem)' :
+                             'clamp(2.4rem, 3vw, 3.25rem)',
       fontWeight: 500, lineHeight: 1.25, color: theme.colors.secondary,
       letterSpacing: '-0.02em',
       margin: size === 'mobile' ? '7px 0 0' : size === 'tablet' ? '8px 0 0' : '10px 0 0',
@@ -92,7 +92,7 @@ const HeroCopyContent = ({ size }: { size: 'mobile' | 'tablet' | 'desktop' }) =>
       margin: size === 'mobile' ? '7px 0 0' : '9px 0 0',
       fontSize: size === 'mobile' ? '0.77rem' : '0.82rem',
       fontStyle: 'italic',
-      color: '#C4A882',
+      color: '#5A4E45',
       letterSpacing: '0.03em',
       lineHeight: 1.5,
       fontWeight: 400,
@@ -112,7 +112,7 @@ const HeroCopyContent = ({ size }: { size: 'mobile' | 'tablet' | 'desktop' }) =>
       cursor: 'pointer', textDecoration: 'none', width: 'fit-content',
       boxShadow: '0 4px 14px rgba(166,38,57,0.28)',
     }}>
-      Be the Change →
+      Donate Now →
     </Link>
   </>
 );
@@ -362,7 +362,7 @@ const HomePage: React.FC = () => {
 
   return (
     <div className="jwf-snap-container" style={{ backgroundColor: theme.colors.background, overflowX: 'hidden' }}>
-      <SEO title="Home" description="Welcome to Johar Welfare Foundation (Jo Hare Na). Dedicated to sustainable development and community empowerment." />
+      <SEO title="Home" canonical="/" description="Johar Welfare Foundation (Jo Hare Na) — a registered NGO in Jharkhand empowering tribal and rural communities through education, healthcare, women's empowerment, and skill development." />
 
       {/* 1. MOUNTED ACTIVE HERO BLOCK */}
       <HeroBackgroundSliderAsymmetric />
@@ -775,8 +775,12 @@ const HomePage: React.FC = () => {
           width: max-content;
         }
 
-        .marquee-track:hover {
+        .marquee-track:hover,
+        .marquee-track:focus-within {
           animation-play-state: paused;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .marquee-track { animation: none; }
         }
 
         @keyframes infiniteScrollMarquee {

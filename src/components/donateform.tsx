@@ -2,13 +2,15 @@ import React, { useState } from 'react';
 import { theme } from '../theme/styles';
 import { submitToWeb3Forms } from '../forms/formservice';
 import { FaUser, FaEnvelope, FaIdCard, FaIndianRupeeSign, FaSpinner } from 'react-icons/fa6';
-import { FaCheckCircle } from 'react-icons/fa'; // FIXED: Pulling from standard 'fa' pack to prevent bundle crash
+import { FaCheckCircle } from 'react-icons/fa';
+import { CountryCodeSelect } from './country-code-select';
 
 export const DonateForm: React.FC = () => {
   const [amount, setAmount] = useState('5000');
   const [activePreset, setActivePreset] = useState<string | null>('5000');
   const [donorData, setDonorData] = useState({
     fullName: '',
+    countryCode: '+91',
     mobile: '',
     email: '',
     panNumber: ''
@@ -28,7 +30,7 @@ export const DonateForm: React.FC = () => {
     else if (data.mobile.replace(/\s/g, '').length !== 10 || !/^[6-9]/.test(data.mobile.replace(/\s/g, ''))) e.mobile = 'Please enter a valid phone number.';
     if (!data.email.trim()) e.email = 'This field is required.';
     else if (!emailRegex.test(data.email)) e.email = 'Please enter a valid email.';
-    if (data.panNumber && !/^[A-Z]{5}[0-9]{4}[A-Z]{1}$/.test(data.panNumber)) e.panNumber = 'Invalid PAN format (e.g. ABCDE1234F).';
+    if (data.panNumber && !/^[A-Z]{5}[0-9]{4}[A-Z]{1}$/.test(data.panNumber)) e.panNumber = 'Please enter a valid PAN.';
     return e;
   };
 
@@ -67,10 +69,12 @@ export const DonateForm: React.FC = () => {
     setErrorMessage('');
 
     // Bundling both selection inputs and text details cleanly for reporting dashboards
+    const { countryCode, mobile, ...rest } = donorData;
     const payload = {
       donation_amount: `₹${amount}`,
       preset_selected: activePreset?.toUpperCase(),
-      ...donorData
+      ...rest,
+      mobile: `${countryCode} ${mobile.replace(/\s/g, '')}`,
     };
 
     const response = await submitToWeb3Forms('DONATE', payload);
@@ -79,7 +83,7 @@ export const DonateForm: React.FC = () => {
       setStatus('success');
       setAmount('5000');
       setActivePreset('5000');
-      setDonorData({ fullName: '', mobile: '', email: '', panNumber: '' });
+      setDonorData({ fullName: '', countryCode: '+91', mobile: '', email: '', panNumber: '' });
     } else {
       setStatus('error');
       setErrorMessage(response.message || 'Failed to submit form data.');
@@ -243,24 +247,32 @@ export const DonateForm: React.FC = () => {
             <label style={labelStyle}>Donor Information</label>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
               <div>
+                <label htmlFor="donate-fullName" style={labelStyle}>Full Name *</label>
                 <div style={{ ...inputContainerStyle, border: `1px solid ${errors.fullName ? '#A62639' : '#e9ecef'}` }}>
                   <FaUser style={{ position: 'absolute', left: '18px', color: '#adb5bd', fontSize: '0.9rem' }} />
-                  <input type="text" name="fullName" placeholder="Full Name *" disabled={status === 'submitting'} value={donorData.fullName} onChange={handleDonorChange} onBlur={() => handleDonorBlur('fullName')} style={{ ...inputStyle, paddingLeft: '40px' }} />
+                  <input id="donate-fullName" type="text" name="fullName" placeholder="Full Name" autoComplete="name" disabled={status === 'submitting'} value={donorData.fullName} onChange={handleDonorChange} onBlur={() => handleDonorBlur('fullName')} style={{ ...inputStyle, paddingLeft: '40px' }} />
                 </div>
                 {errors.fullName && <p style={{ color: '#A62639', fontSize: '0.72rem', fontFamily: "'DM Sans', sans-serif", margin: '3px 0 4px', paddingLeft: 2 }}>{errors.fullName}</p>}
               </div>
               <div>
-                <div style={{ ...inputContainerStyle, overflow: 'hidden', border: `1px solid ${errors.mobile ? '#A62639' : '#e9ecef'}` }}>
-                  <span style={{ paddingLeft: '12px', paddingRight: '6px', fontSize: '0.85rem', color: '#555', whiteSpace: 'nowrap', flexShrink: 0 }}>+91</span>
-                  <input type="tel" name="mobile" placeholder="Mobile Number *" disabled={status === 'submitting'} value={donorData.mobile} onChange={handleDonorChange} onBlur={() => handleDonorBlur('mobile')} maxLength={11} style={{ ...inputStyle, paddingLeft: '4px' }} />
+                <label htmlFor="donate-mobile" style={labelStyle}>Mobile Number *</label>
+                <div style={{ ...inputContainerStyle, overflow: 'visible', border: `1px solid ${errors.mobile ? '#A62639' : '#e9ecef'}`, display: 'flex', alignItems: 'stretch' }}>
+                  <CountryCodeSelect
+                    value={donorData.countryCode}
+                    onChange={(dial) => setDonorData(prev => ({ ...prev, countryCode: dial }))}
+                    disabled={status === 'submitting'}
+                    hasError={!!errors.mobile}
+                  />
+                  <input id="donate-mobile" type="tel" name="mobile" placeholder="Mobile Number" autoComplete="tel" inputMode="numeric" disabled={status === 'submitting'} value={donorData.mobile} onChange={handleDonorChange} onBlur={() => handleDonorBlur('mobile')} maxLength={11} style={{ ...inputStyle, paddingLeft: '10px', flex: 1 }} />
                 </div>
                 {errors.mobile && <p style={{ color: '#A62639', fontSize: '0.72rem', fontFamily: "'DM Sans', sans-serif", margin: '3px 0 4px', paddingLeft: 2 }}>{errors.mobile}</p>}
               </div>
             </div>
             <div style={{ marginTop: '10px' }}>
+              <label htmlFor="donate-email" style={labelStyle}>Email Address *</label>
               <div style={{ ...inputContainerStyle, border: `1px solid ${errors.email ? '#A62639' : '#e9ecef'}` }}>
                 <FaEnvelope style={{ position: 'absolute', left: '18px', color: '#adb5bd', fontSize: '0.9rem' }} />
-                <input type="email" name="email" placeholder="Email Address *" disabled={status === 'submitting'} value={donorData.email} onChange={handleDonorChange} onBlur={() => handleDonorBlur('email')} style={{ ...inputStyle, paddingLeft: '40px' }} />
+                <input id="donate-email" type="email" name="email" placeholder="Email Address" autoComplete="email" disabled={status === 'submitting'} value={donorData.email} onChange={handleDonorChange} onBlur={() => handleDonorBlur('email')} style={{ ...inputStyle, paddingLeft: '40px' }} />
               </div>
               {errors.email && <p style={{ color: '#A62639', fontSize: '0.72rem', fontFamily: "'DM Sans', sans-serif", margin: '3px 0 0', paddingLeft: 2 }}>{errors.email}</p>}
             </div>
@@ -268,10 +280,10 @@ export const DonateForm: React.FC = () => {
 
           {/* SECTION 3: TAX BENEFITS */}
           <div style={fieldGroupStyle}>
-            <label style={labelStyle}>Tax Benefit (Section 80G)</label>
+            <label htmlFor="donate-pan" style={labelStyle}>Tax Benefit — PAN Card (Section 80G)</label>
             <div style={{ ...inputContainerStyle, border: `1px solid ${errors.panNumber ? '#A62639' : '#e9ecef'}` }}>
               <FaIdCard style={{ position: 'absolute', left: '18px', color: '#adb5bd', fontSize: '0.9rem' }} />
-              <input type="text" name="panNumber" placeholder="PAN Card Number (optional)" disabled={status === 'submitting'} value={donorData.panNumber} onChange={handleDonorChange} onBlur={() => handleDonorBlur('panNumber')} style={{ ...inputStyle, paddingLeft: '40px' }} />
+              <input id="donate-pan" type="text" name="panNumber" placeholder="PAN Card Number (optional)" disabled={status === 'submitting'} value={donorData.panNumber} onChange={handleDonorChange} onBlur={() => handleDonorBlur('panNumber')} style={{ ...inputStyle, paddingLeft: '40px' }} />
             </div>
             {errors.panNumber && <p style={{ color: '#A62639', fontSize: '0.72rem', fontFamily: "'DM Sans', sans-serif", margin: '3px 0 0', paddingLeft: 2 }}>{errors.panNumber}</p>}
             <p style={{ fontSize: '0.72rem', color: '#888', marginTop: '6px', lineHeight: '1.4' }}>

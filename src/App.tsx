@@ -51,19 +51,36 @@ const MainLayout = () => {
         width: "100%",
       }}
     >
+      {/* Skip to main content — first focusable element for keyboard users */}
+      <a
+        href="#main-content"
+        style={{
+          position: 'absolute',
+          left: '-9999px',
+          top: 'auto',
+          width: 1,
+          height: 1,
+          overflow: 'hidden',
+        }}
+        onFocus={e => { e.currentTarget.style.left = '16px'; e.currentTarget.style.top = '16px'; e.currentTarget.style.width = 'auto'; e.currentTarget.style.height = 'auto'; e.currentTarget.style.zIndex = '9999'; e.currentTarget.style.padding = '8px 16px'; e.currentTarget.style.background = '#A62639'; e.currentTarget.style.color = '#fff'; e.currentTarget.style.borderRadius = '4px'; }}
+        onBlur={e => { e.currentTarget.style.left = '-9999px'; e.currentTarget.style.top = 'auto'; e.currentTarget.style.width = '1px'; e.currentTarget.style.height = '1px'; }}
+      >
+        Skip to main content
+      </a>
+
       {/* The Popup will trigger on any page within this layout once uncommented */}
-      <Popup delay={4000} /> 
+      <Popup delay={4000} />
 
       <Analytics/>
 
       {/* Sticky header wrapper — both bars freeze together */}
-      <div style={{ position: 'sticky', top: 0, zIndex: 1100, width: '100%' }}>
+      <header style={{ position: 'sticky', top: 0, zIndex: 1100, width: '100%' }}>
         <TopHeader />
         <Navbar />
-      </div>
+      </header>
       <ScrollToTop />
 
-      <main style={{ flex: 1, width: "100%" }}>
+      <main id="main-content" style={{ flex: 1, width: "100%" }}>
         <Outlet />
       </main>
 
